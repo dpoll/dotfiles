@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+history_file="${HISTFILE:-$HOME/.zsh_history}"
+args=("$@")
+
+if [ ! -f "$history_file" ]; then
+  echo "history file not found: $history_file" >&2
+  exit 1
+fi
+
+cmd_preview=(LC_ALL=C cut -d ";" -f 2- "$history_file")
+for arg in "${args[@]}"; do
+  cmd_preview+=("|" LC_ALL=C grep -aF -- "$arg")
+done
+
+printf '%q ' "${cmd_preview[@]}"
+printf '\n'
+
+output="$(LC_ALL=C cut -d ";" -f 2- "$history_file")"
+
+for arg in "${args[@]}"; do
+  output="$(printf '%s\n' "$output" | LC_ALL=C grep -aF -- "$arg" || true)"
+done
+
+printf '%s\n' "$output"
+printf '\n'
+printf '%s\n' '(^_^) [o_o] (^.^) (".") ($.$)'

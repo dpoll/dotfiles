@@ -1,0 +1,7 @@
+theme = 3024 Night
+font-family = JetBrains Mono
+font-size = 15
+
+# Linux-only clipboard shortcut example:
+# keybind = performable:alt+c=copy_to_clipboard
+# keybind = alt+v=paste_from_clipboard

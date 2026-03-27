@@ -1,0 +1,12 @@
+# Shared shell settings used by both Bash and Zsh.
+
+export EDITOR="${EDITOR:-vim}"
+
+case ":$PATH:" in
+  *":$HOME/bin:"*) ;;
+  *) export PATH="$HOME/bin:$PATH" ;;
+esac
+
+if [ -f "$HOME/.shellrc.local" ]; then
+  . "$HOME/.shellrc.local"
+fi

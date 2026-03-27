@@ -1,0 +1,8 @@
+# Shared Git config for this public dotfiles repo.
+# Put personal identity or machine-specific overrides in ~/.gitconfig.local.
+
+[core]
+    excludesfile = ~/.gitignore
+
+[include]
+    path = ~/.gitconfig.local

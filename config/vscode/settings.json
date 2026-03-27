@@ -1,0 +1,18 @@
+{
+  "[yaml]": {
+    "editor.tabSize": 2
+  },
+  "[yml]": {
+    "editor.tabSize": 2
+  },
+  // HashiCorp Terraform extension required:
+  // https://marketplace.visualstudio.com/items?itemName=hashicorp.terraform
+  "[terraform]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "hashicorp.terraform",
+    "editor.tabSize": 2
+  },
+  "[terraform-vars]": {
+    "editor.tabSize": 2
+  }
+}
